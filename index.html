@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yingjia Zhang</title>
+<meta name="description" content="Yingjia Zhang, undergraduate at NYU Shanghai working on 3D computer vision and robot learning.">
+<meta name="author" content="Yingjia Zhang">
+<style>
+  :root {
+    --bg: #fdfcfa;
+    --text: #1f1d1a;
+    --muted: #6b665f;
+    --line: #e7e2da;
+    --accent: #57068c;
+    --chip: #f4eef8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151417;
+      --text: #ebe8e3;
+      --muted: #a19b93;
+      --line: #2c2a31;
+      --accent: #caa6ea;
+      --chip: #251e2c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .top .name { font-family: var(--serif); font-size: 18px; color: var(--text); }
+  .top nav { display: flex; gap: 22px; font-size: 14.5px; }
+  .top nav a { color: var(--muted); }
+  .top nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 40px;
+    align-items: start;
+    padding: 56px 0 8px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .role { color: var(--muted); margin: 0 0 22px; }
+  .about p { margin: 0 0 14px; }
+  .photo {
+    width: 200px; height: 200px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line);
+  }
+  .links {
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+
+  /* Sections */
+  section { padding: 40px 0 0; }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    margin: 0 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* News */
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    padding: 5px 0;
+  }
+  .news time { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+  /* Publications */
+  .pub { padding: 0 0 26px; }
+  .pub:last-child { padding-bottom: 0; }
+  .pub h3 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+  .authors { margin: 0 0 4px; font-size: 15px; }
+  .authors .me { font-weight: 600; }
+  .note { color: var(--muted); font-size: 13.5px; }
+  .venue { margin: 0 0 6px; font-size: 14.5px; font-style: italic; color: var(--muted); }
+  .venue .hl {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--chip);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .summary { margin: 0 0 8px; font-size: 15px; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pub-links a {
+    font-size: 13px;
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+  }
+  .pub-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* Experience and education */
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 20px;
+    padding: 0 0 18px;
+  }
+  .entry:last-child { padding-bottom: 0; }
+  .entry .what { font-weight: 600; }
+  .entry .when { color: var(--muted); font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .entry .where { grid-column: 1 / -1; font-size: 15px; }
+  .entry .detail { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+
+  footer {
+    margin-top: 56px;
+    padding: 22px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 640px) {
+    .top nav { gap: 14px; font-size: 13.5px; }
+    .top .name { display: none; }
+    .top .wrap { justify-content: flex-start; }
+    .about { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
+    .photo { order: -1; width: 148px; height: 148px; }
+    h1 { font-size: 33px; }
+    .news li { grid-template-columns: 78px 1fr; }
+    .entry { grid-template-columns: 1fr; }
+    .entry .when { order: 3; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top">Yingjia Zhang</a>
+    <nav>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="about">
+    <div>
+      <h1>Yingjia Zhang</h1>
+      <p class="role">Undergraduate, NYU Shanghai</p>
+
+      <p>I am a senior at NYU Shanghai studying Computer Science. I am interested in 3D computer vision and its role in robot learning, specifically how scalable, geometrically consistent visual representations can help robots perceive, localize, and act in the physical world.</p>
+
+      <p>Most recently, I worked with <a href="https://kuanfang.github.io/">Prof. Kuan Fang</a> at Cornell University on camera-to-robot calibration without markers. Before that, I spent a year as a visiting student at New York University, where I worked with Prof. Chen Feng in the <a href="https://ai4ce.github.io/">AI4CE Lab</a> on real-to-sim reconstruction for embodied AI. I have also worked with Prof. Shengjie Wang at NYU Shanghai and Prof. Haohuan Fu at Tsinghua University.</p>
+
+      <!-- Optional line. Delete this paragraph if you do not want it on the site. -->
+      <p>I am applying to PhD programs for Fall 2027.</p>
+
+      <div class="links">
+        <a href="mailto:yz10442@nyu.edu">Email</a>
+        <a href="https://scholar.google.ca/citations?hl=en&amp;user=xZLphc8AAAAJ">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/yingjia-zhang-672b94359/">LinkedIn</a>
+        <a href="Yingjia_Zhang_CV.pdf">CV</a>
+      </div>
+    </div>
+    <img class="photo" src="profile.jpg" alt="Portrait of Yingjia Zhang" width="200" height="200">
+  </div>
+
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <!-- The two entries dated "2026" need a month. Fill them in if you remember. -->
+      <li><time>2026</time><span>WakeupUrban was accepted to KDD 2027.</span></li>
+      <li><time>May 2026</time><span>Started a research internship with Prof. Kuan Fang at Cornell University.</span></li>
+      <li><time>2026</time><span>Wanderland was accepted to CVPR 2026 and selected as a Highlight.</span></li>
+      <li><time>Jan 2026</time><span>3DCS was accepted to ICLR 2026.</span></li>
+      <li><time>Sep 2025</time><span>Joined the AI4CE Lab at New York University as a visiting student.</span></li>
+    </ul>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <article class="pub">
+      <h3>Checkerboard No More: Camera Self-Calibration from Robot Kinematics</h3>
+      <p class="authors"><span class="me">Yingjia Zhang</span>*, Meryl Zhang*, Yunhao Cao*, Yu Xiang, Kuan Fang <span class="note">(* equal contribution, random order)</span></p>
+      <p class="venue">Under review</p>
+      <p class="summary">Calibrates a camera to a robot from depth images, joint configurations, and the robot model alone, using networks trained entirely in simulation.</p>
+      <div class="pub-links">
+        <a href="checkerboard_no_more.pdf">Paper</a>
+      </div>
+    </article>
+
+    <article class="pub">
+      <h3>Wanderland: Geometrically Grounded Simulation for Open-World Embodied AI</h3>
+      <p class="authors">Xinhao Liu, Jiaqi Li, Youming Deng, Ruxin Chen, <span class="me">Yingjia Zhang</span>, Yifei Ma, Li Guo, Yiming Li, Jing Zhang, Chen Feng</p>
+      <p class="venue">CVPR 2026 <span class="hl">Highlight</span></p>
+      <p class="summary">A real-to-sim framework and dataset that turns multi-sensor captures of indoor and outdoor urban scenes into geometrically grounded simulation environments for embodied navigation.</p>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2511.20620">Paper</a>
+        <a href="https://ai4ce.github.io/wanderland/">Website</a>
+        <a href="https://github.com/ai4ce/wanderland">Code</a>
+      </div>
+    </article>
+
+    <article class="pub">
+      <h3>3DCS: Datasets and Benchmark for Evaluating Conformational Sensitivity in Molecular Representations</h3>
+      <p class="authors">Xi Wang, Yang Zhang, <span class="me">Yingjia Zhang</span>, Yejia Cai, Shengjie Wang</p>
+      <p class="venue">ICLR 2026</p>
+      <p class="summary">A large-scale benchmark that tests whether molecular representations are sensitive to geometry, chirality, and energy across conformers.</p>
+      <div class="pub-links">
+        <a href="https://openreview.net/forum?id=JAb0y8lkqL">Paper</a>
+      </div>
+    </article>
+
+    <article class="pub">
+      <h3>WakeupUrban: Unsupervised Semantic Segmentation of Mid-20th Century Urban Landscapes with Satellite Imagery</h3>
+      <p class="authors">Tianxiang Hao*, Lixian Zhang*, <span class="me">Yingjia Zhang</span>*, Mengxuan Chen, Jinxiao Zhang, Runmin Dong, Haohuan Fu <span class="note">(* equal contribution)</span></p>
+      <p class="venue">KDD 2027</p>
+      <p class="summary">An annotated benchmark and an unsupervised segmentation framework for declassified Keyhole satellite imagery from the 1960s.</p>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2506.09476">Paper</a>
+        <a href="https://github.com/Tianxiang-Hao/WakeupUrban">Code</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Research Experience</h2>
+
+    <div class="entry">
+      <span class="what">Robotics Research Intern</span>
+      <span class="when">May 2026 – Sep 2026</span>
+      <span class="where">Cornell University, Department of Computer Science · Advisor Prof. Kuan Fang</span>
+      <span class="detail">Markerless camera-to-robot calibration from depth and robot kinematics, trained in simulation and tested on real robots.</span>
+    </div>
+
+    <div class="entry">
+      <span class="what">Research Assistant, AI4CE Lab</span>
+      <span class="when">Sep 2025 – Apr 2026</span>
+      <span class="where">New York University · Advisor Prof. Chen Feng</span>
+      <span class="detail">Metric-scale reconstruction, camera pose alignment, and geometry extraction for Wanderland. Self-supervised visual place recognition.</span>
+    </div>
+
+    <div class="entry">
+      <span class="what">AI for Science Research Assistant</span>
+      <span class="when">Jun 2025 – Present</span>
+      <span class="where">NYU Shanghai · Advisor Prof. Shengjie Wang</span>
+      <span class="detail">Data processing and benchmarking pipelines for 3D molecular representations.</span>
+    </div>
+
+    <div class="entry">
+      <span class="what">Computer Vision Researcher</span>
+      <span class="when">Dec 2024 – May 2025</span>
+      <span class="where">Research Institute of Tsinghua University in Shenzhen · Advisor Prof. Haohuan Fu</span>
+      <span class="detail">Unsupervised segmentation of historical satellite imagery.</span>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="entry">
+      <span class="what">B.S. in Computer Science, NYU Shanghai</span>
+      <span class="when">2023 – 2027 (expected)</span>
+      <span class="detail">Dean's List, 2024–2025</span>
+    </div>
+
+    <div class="entry">
+      <span class="what">Visiting Student, New York University</span>
+      <span class="when">Sep 2025 – May 2026</span>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Yingjia Zhang · Last updated November 2026
+  </footer>
+
+</main>
+</body>
+</html>
