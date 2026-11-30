@@ -10,10 +10,12 @@
   :root {
     --bg: #fdfcfa;
     --text: #1f1d1a;
-    --muted: #6b665f;
+    --muted: #6f6a62;
     --line: #e7e2da;
     --accent: #57068c;
-    --chip: #f4eef8;
+    --chip: #f1e7f8;
+    --mark: #ead9f5;
+    --card: #ffffff;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
   }
@@ -24,7 +26,9 @@
       --muted: #a19b93;
       --line: #2c2a31;
       --accent: #caa6ea;
-      --chip: #251e2c;
+      --chip: #2a2033;
+      --mark: #46305a;
+      --card: #1c1a20;
     }
   }
   * { box-sizing: border-box; }
@@ -41,7 +45,7 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
 
   /* Top bar */
   .top {
@@ -51,10 +55,7 @@
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  .top .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 56px;
-  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
   .top .name { font-family: var(--serif); font-size: 18px; color: var(--text); }
   .top nav { display: flex; gap: 22px; font-size: 14.5px; }
   .top nav a { color: var(--muted); }
@@ -66,7 +67,7 @@
     grid-template-columns: 1fr 200px;
     gap: 40px;
     align-items: start;
-    padding: 56px 0 8px;
+    padding: 56px 0 0;
   }
   h1 {
     font-family: var(--serif);
@@ -78,52 +79,139 @@
   }
   .role { color: var(--muted); margin: 0 0 22px; }
   .about p { margin: 0 0 14px; }
+  .prof { font-weight: 700; color: var(--text); }
+  a.prof { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  a.prof:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  a.plain { color: inherit; font-weight: 400; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a.plain:hover { color: var(--accent); }
   .photo {
     width: 200px; height: 200px;
-    border-radius: 14px;
+    border-radius: 16px;
     object-fit: cover;
     display: block;
     border: 1px solid var(--line);
+    transition: transform .35s ease, box-shadow .35s ease;
   }
-  .links {
-    display: flex; flex-wrap: wrap; gap: 6px 18px;
-    margin-top: 20px;
-    font-size: 15px;
+  .photo:hover { transform: rotate(-2deg) scale(1.03); box-shadow: 0 10px 30px rgba(87, 6, 140, .18); }
+
+  /* Icon links */
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.3;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
+  .links a:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    border-color: var(--ic);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--ic) 22%, transparent);
+  }
+  .links svg { width: 17px; height: 17px; flex: none; color: var(--ic); transition: transform .25s ease; }
+  .links a:hover svg { transform: scale(1.18) rotate(-6deg); }
+  .i-mail { --ic: #e0663a; }
+  .i-gh { --ic: var(--text); }
+  .i-gs { --ic: #4285f4; }
+  .i-in { --ic: #0a66c2; }
+  .i-cv { --ic: #2f9e6e; }
+  @media (prefers-color-scheme: dark) { .i-in { --ic: #5aa6ef; } }
+
+  /* Interactive scene */
+  .scene {
+    margin: 40px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .scene canvas { display: block; width: 100%; height: 270px; cursor: grab; touch-action: pan-y; }
+  .scene canvas:active { cursor: grabbing; }
+  .scene figcaption {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center;
+  }
+  .key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.seen { background: var(--accent); }
+  .dot.unseen { background: var(--muted); opacity: .45; }
 
   /* Sections */
-  section { padding: 40px 0 0; }
+  section { padding: 44px 0 0; }
   h2 {
     font-family: var(--serif);
     font-weight: 500;
     font-size: 24px;
-    margin: 0 0 18px;
+    margin: 0 0 20px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--line);
   }
 
-  /* News */
-  .news { list-style: none; margin: 0; padding: 0; }
-  .news li {
-    display: grid;
-    grid-template-columns: 92px 1fr;
-    gap: 12px;
-    padding: 5px 0;
+  /* News timeline */
+  .news { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; }
+  .news::before {
+    content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px;
+    width: 1.5px; background: var(--line);
   }
+  .news li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+    padding: 6px 0 6px 28px;
+  }
+  .news li::before {
+    content: ""; position: absolute; left: 0; top: 14px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .news li:hover::before { background: var(--accent); transform: scale(1.25); }
   .news time { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
 
   /* Publications */
-  .pub { padding: 0 0 26px; }
-  .pub:last-child { padding-bottom: 0; }
-  .pub h3 {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0 0 4px;
+  .pub {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 22px;
+    padding: 0 0 30px;
+    align-items: start;
   }
-  .authors { margin: 0 0 4px; font-size: 15px; }
-  .authors .me { font-weight: 600; }
-  .note { color: var(--muted); font-size: 13.5px; }
+  .pub:last-child { padding-bottom: 0; }
+  .thumb {
+    display: block;
+    aspect-ratio: 3 / 2;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .thumb img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform .45s ease;
+  }
+  .thumb img.cover { object-fit: cover; }
+  .pub:hover .thumb img { transform: scale(1.05); }
+  .pub h3 { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0 0 5px; }
+  .authors { margin: 0 0 4px; font-size: 14.5px; color: var(--muted); }
+  .authors .me {
+    font-weight: 700;
+    color: var(--text);
+    background: linear-gradient(transparent 58%, var(--mark) 58%);
+    padding: 0 2px;
+  }
+  .note { font-size: 13px; }
   .venue { margin: 0 0 6px; font-size: 14.5px; font-style: italic; color: var(--muted); }
   .venue .hl {
     font-style: normal;
@@ -138,29 +226,17 @@
     margin-left: 6px;
     vertical-align: 1px;
   }
-  .summary { margin: 0 0 8px; font-size: 15px; }
+  .summary { margin: 0 0 9px; font-size: 15px; }
   .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .pub-links a {
     font-size: 13px;
-    padding: 2px 10px;
+    padding: 2px 11px;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--text);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
   }
-  .pub-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  /* Experience and education */
-  .entry {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 20px;
-    padding: 0 0 18px;
-  }
-  .entry:last-child { padding-bottom: 0; }
-  .entry .what { font-weight: 600; }
-  .entry .when { color: var(--muted); font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .entry .where { grid-column: 1 / -1; font-size: 15px; }
-  .entry .detail { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+  .pub-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--chip); text-decoration: none; }
 
   footer {
     margin-top: 56px;
@@ -170,16 +246,25 @@
     font-size: 13.5px;
   }
 
+  /* Reveal on scroll (only when scripts run) */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
   @media (max-width: 640px) {
-    .top nav { gap: 14px; font-size: 13.5px; }
+    .top nav { gap: 16px; }
     .top .name { display: none; }
     .top .wrap { justify-content: flex-start; }
     .about { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
     .photo { order: -1; width: 148px; height: 148px; }
     h1 { font-size: 33px; }
-    .news li { grid-template-columns: 78px 1fr; }
-    .entry { grid-template-columns: 1fr; }
-    .entry .when { order: 3; }
+    .scene canvas { height: 230px; }
+    .news li { grid-template-columns: 74px 1fr; padding-left: 24px; }
+    .pub { grid-template-columns: 1fr; gap: 12px; }
+    .thumb { max-width: 360px; }
   }
 </style>
 </head>
@@ -189,10 +274,9 @@
   <div class="wrap">
     <a class="name" href="#top">Yingjia Zhang</a>
     <nav>
+      <a href="#top">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
     </nav>
   </div>
 </header>
@@ -206,22 +290,47 @@
 
       <p>I am a senior at NYU Shanghai studying Computer Science. I am interested in 3D computer vision and its role in robot learning, specifically how scalable, geometrically consistent visual representations can help robots perceive, localize, and act in the physical world.</p>
 
-      <p>Most recently, I worked with <a href="https://kuanfang.github.io/">Prof. Kuan Fang</a> at Cornell University on camera-to-robot calibration without markers. Before that, I spent a year as a visiting student at New York University, where I worked with Prof. Chen Feng in the <a href="https://ai4ce.github.io/">AI4CE Lab</a> on real-to-sim reconstruction for embodied AI. I have also worked with Prof. Shengjie Wang at NYU Shanghai and Prof. Haohuan Fu at Tsinghua University.</p>
+      <p>Most recently, I worked with <a class="prof" href="https://kuanfang.github.io/">Prof. Kuan Fang</a> at Cornell University on 3D perception for robot learning, connecting what a robot sees to how it acts. Before that, I spent a year as a visiting student at New York University, where I worked with <a class="prof" href="https://engineering.nyu.edu/faculty/chen-feng">Prof. Chen Feng</a> in the <a class="plain" href="https://ai4ce.github.io/">AI4CE Lab</a> on simulation for embodied AI. I have also been fortunate to work with <a class="prof" href="https://shanghai.nyu.edu/academics/faculty/directory/shengjie-wang">Prof. Shengjie Wang</a> at NYU Shanghai and <span class="prof">Prof. Haohuan Fu</span> at Tsinghua University.</p>
 
       <!-- Optional line. Delete this paragraph if you do not want it on the site. -->
       <p>I am applying to PhD programs for Fall 2027.</p>
 
       <div class="links">
-        <a href="mailto:yz10442@nyu.edu">Email</a>
-        <a href="https://scholar.google.ca/citations?hl=en&amp;user=xZLphc8AAAAJ">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/yingjia-zhang-672b94359/">LinkedIn</a>
-        <a href="Yingjia_Zhang_CV.pdf">CV</a>
+        <a class="i-mail" href="mailto:yz10442@nyu.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13.5l8.5-6"/></svg>
+          Email
+        </a>
+        <a class="i-gh" href="https://github.com/zhangyingjia">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="i-gs" href="https://scholar.google.ca/citations?hl=en&amp;user=xZLphc8AAAAJ">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+          Scholar
+        </a>
+        <a class="i-in" href="https://www.linkedin.com/in/yingjia-zhang-672b94359/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a class="i-cv" href="Yingjia_Zhang_CV.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          CV
+        </a>
       </div>
     </div>
     <img class="photo" src="profile.jpg" alt="Portrait of Yingjia Zhang" width="200" height="200">
   </div>
 
-  <section id="news">
+  <figure class="scene reveal">
+    <canvas id="scene" role="img" aria-label="Animated 3D sketch of a robot arm and a depth camera. The part of the arm that the camera can see is highlighted."></canvas>
+    <figcaption>
+      <span>A robot arm, a depth camera, and the unknown transform between them. Drag to look around.</span>
+      <span class="key"><i class="dot seen"></i>seen by the camera</span>
+      <span class="key"><i class="dot unseen"></i>hidden</span>
+    </figcaption>
+  </figure>
+
+  <section id="news" class="reveal">
     <h2>News</h2>
     <ul class="news">
       <!-- The two entries dated "2026" need a month. Fill them in if you remember. -->
@@ -234,97 +343,63 @@
   </section>
 
   <section id="publications">
-    <h2>Publications</h2>
+    <h2 class="reveal">Publications</h2>
 
-    <article class="pub">
-      <h3>Checkerboard No More: Camera Self-Calibration from Robot Kinematics</h3>
-      <p class="authors"><span class="me">Yingjia Zhang</span>*, Meryl Zhang*, Yunhao Cao*, Yu Xiang, Kuan Fang <span class="note">(* equal contribution, random order)</span></p>
-      <p class="venue">Under review</p>
-      <p class="summary">Calibrates a camera to a robot from depth images, joint configurations, and the robot model alone, using networks trained entirely in simulation.</p>
-      <div class="pub-links">
-        <a href="checkerboard_no_more.pdf">Paper</a>
+    <article class="pub reveal">
+      <a class="thumb" href="checkerboard_no_more.pdf"><img src="thumb_checkerboard.webp" alt="A robot arm with its observed point cloud and a depth camera whose estimated pose is refined over three frames" loading="lazy"></a>
+      <div>
+        <h3>Checkerboard No More: Camera Self-Calibration from Robot Kinematics</h3>
+        <p class="authors"><span class="me">Yingjia Zhang</span>*, Meryl Zhang*, Yunhao Cao*, Yu Xiang, Kuan Fang <span class="note">(* equal contribution)</span></p>
+        <p class="venue">Under review</p>
+        <p class="summary">Calibrates a camera to a robot from depth images, joint configurations, and the robot model alone, using networks trained entirely in simulation.</p>
+        <div class="pub-links">
+          <a href="checkerboard_no_more.pdf">Paper</a>
+        </div>
       </div>
     </article>
 
-    <article class="pub">
-      <h3>Wanderland: Geometrically Grounded Simulation for Open-World Embodied AI</h3>
-      <p class="authors">Xinhao Liu, Jiaqi Li, Youming Deng, Ruxin Chen, <span class="me">Yingjia Zhang</span>, Yifei Ma, Li Guo, Yiming Li, Jing Zhang, Chen Feng</p>
-      <p class="venue">CVPR 2026 <span class="hl">Highlight</span></p>
-      <p class="summary">A real-to-sim framework and dataset that turns multi-sensor captures of indoor and outdoor urban scenes into geometrically grounded simulation environments for embodied navigation.</p>
-      <div class="pub-links">
-        <a href="https://arxiv.org/abs/2511.20620">Paper</a>
-        <a href="https://ai4ce.github.io/wanderland/">Website</a>
-        <a href="https://github.com/ai4ce/wanderland">Code</a>
+    <article class="pub reveal">
+      <a class="thumb" href="https://arxiv.org/abs/2506.09476"><img src="thumb_wakeupurban.jpg" alt="Layers of historical Keyhole satellite imagery stacked above a present-day map" loading="lazy"></a>
+      <div>
+        <h3>WakeupUrban: Unsupervised Semantic Segmentation of Mid-20th Century Urban Landscapes with Satellite Imagery</h3>
+        <p class="authors">Tianxiang Hao*, Lixian Zhang*, <span class="me">Yingjia Zhang</span>*, Mengxuan Chen, Jinxiao Zhang, Runmin Dong, Haohuan Fu <span class="note">(* equal contribution)</span></p>
+        <p class="venue">KDD 2027</p>
+        <p class="summary">An annotated benchmark and an unsupervised segmentation framework for declassified Keyhole satellite imagery from the 1960s.</p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2506.09476">Paper</a>
+          <a href="https://github.com/Tianxiang-Hao/WakeupUrban">Code</a>
+        </div>
       </div>
     </article>
 
-    <article class="pub">
-      <h3>3DCS: Datasets and Benchmark for Evaluating Conformational Sensitivity in Molecular Representations</h3>
-      <p class="authors">Xi Wang, Yang Zhang, <span class="me">Yingjia Zhang</span>, Yejia Cai, Shengjie Wang</p>
-      <p class="venue">ICLR 2026</p>
-      <p class="summary">A large-scale benchmark that tests whether molecular representations are sensitive to geometry, chirality, and energy across conformers.</p>
-      <div class="pub-links">
-        <a href="https://openreview.net/forum?id=JAb0y8lkqL">Paper</a>
+    <article class="pub reveal">
+      <a class="thumb" href="https://ai4ce.github.io/wanderland/"><img class="cover" src="thumb_wanderland.webp" alt="A grid of rendered views moving through reconstructed indoor and outdoor urban scenes" loading="lazy"></a>
+      <div>
+        <h3>Wanderland: Geometrically Grounded Simulation for Open-World Embodied AI</h3>
+        <p class="authors">Xinhao Liu, Jiaqi Li, Youming Deng, Ruxin Chen, <span class="me">Yingjia Zhang</span>, Yifei Ma, Li Guo, Yiming Li, Jing Zhang, Chen Feng</p>
+        <p class="venue">CVPR 2026 <span class="hl">Highlight</span></p>
+        <p class="summary">A real-to-sim framework and dataset that turns multi-sensor captures of indoor and outdoor urban scenes into geometrically grounded simulation environments for embodied navigation.</p>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2511.20620">Paper</a>
+          <a href="https://ai4ce.github.io/wanderland/">Website</a>
+          <a href="https://github.com/ai4ce/wanderland">Code</a>
+        </div>
       </div>
     </article>
 
-    <article class="pub">
-      <h3>WakeupUrban: Unsupervised Semantic Segmentation of Mid-20th Century Urban Landscapes with Satellite Imagery</h3>
-      <p class="authors">Tianxiang Hao*, Lixian Zhang*, <span class="me">Yingjia Zhang</span>*, Mengxuan Chen, Jinxiao Zhang, Runmin Dong, Haohuan Fu <span class="note">(* equal contribution)</span></p>
-      <p class="venue">KDD 2027</p>
-      <p class="summary">An annotated benchmark and an unsupervised segmentation framework for declassified Keyhole satellite imagery from the 1960s.</p>
-      <div class="pub-links">
-        <a href="https://arxiv.org/abs/2506.09476">Paper</a>
-        <a href="https://github.com/Tianxiang-Hao/WakeupUrban">Code</a>
+    <article class="pub reveal">
+      <a class="thumb" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6362257e6f38b1fc5021d2389a24e5a9-Abstract-Conference.html"><img src="thumb_3dcs.png" alt="The three 3DCS datasets, covering geometry, chirality, and energy" loading="lazy"></a>
+      <div>
+        <h3>3DCS: Datasets and Benchmark for Evaluating Conformational Sensitivity in Molecular Representations</h3>
+        <p class="authors">Xi Wang, Yang Zhang, <span class="me">Yingjia Zhang</span>, Yejia Cai, Shengjie Wang</p>
+        <p class="venue">ICLR 2026</p>
+        <p class="summary">A large-scale benchmark that tests whether molecular representations are sensitive to geometry, chirality, and energy across conformers.</p>
+        <div class="pub-links">
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6362257e6f38b1fc5021d2389a24e5a9-Abstract-Conference.html">Paper</a>
+          <a href="https://github.com/ComDec/3DCS">Code</a>
+        </div>
       </div>
     </article>
-  </section>
-
-  <section id="experience">
-    <h2>Research Experience</h2>
-
-    <div class="entry">
-      <span class="what">Robotics Research Intern</span>
-      <span class="when">May 2026 – Sep 2026</span>
-      <span class="where">Cornell University, Department of Computer Science · Advisor Prof. Kuan Fang</span>
-      <span class="detail">Markerless camera-to-robot calibration from depth and robot kinematics, trained in simulation and tested on real robots.</span>
-    </div>
-
-    <div class="entry">
-      <span class="what">Research Assistant, AI4CE Lab</span>
-      <span class="when">Sep 2025 – Apr 2026</span>
-      <span class="where">New York University · Advisor Prof. Chen Feng</span>
-      <span class="detail">Metric-scale reconstruction, camera pose alignment, and geometry extraction for Wanderland. Self-supervised visual place recognition.</span>
-    </div>
-
-    <div class="entry">
-      <span class="what">AI for Science Research Assistant</span>
-      <span class="when">Jun 2025 – Present</span>
-      <span class="where">NYU Shanghai · Advisor Prof. Shengjie Wang</span>
-      <span class="detail">Data processing and benchmarking pipelines for 3D molecular representations.</span>
-    </div>
-
-    <div class="entry">
-      <span class="what">Computer Vision Researcher</span>
-      <span class="when">Dec 2024 – May 2025</span>
-      <span class="where">Research Institute of Tsinghua University in Shenzhen · Advisor Prof. Haohuan Fu</span>
-      <span class="detail">Unsupervised segmentation of historical satellite imagery.</span>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-
-    <div class="entry">
-      <span class="what">B.S. in Computer Science, NYU Shanghai</span>
-      <span class="when">2023 – 2027 (expected)</span>
-      <span class="detail">Dean's List, 2024–2025</span>
-    </div>
-
-    <div class="entry">
-      <span class="what">Visiting Student, New York University</span>
-      <span class="when">Sep 2025 – May 2026</span>
-    </div>
   </section>
 
   <footer>
@@ -332,5 +407,180 @@
   </footer>
 
 </main>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* Reveal sections as they scroll into view */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* A small 3D sketch: a robot arm drawn as a point cloud and a depth camera looking at it.
+   Points whose surface faces the camera are highlighted. Plain canvas, no libraries. */
+(function () {
+  var cv = document.getElementById('scene');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0;
+  var col = {};
+  function readColors() {
+    var s = getComputedStyle(document.documentElement);
+    ['--text', '--muted', '--line', '--accent'].forEach(function (k) { col[k] = s.getPropertyValue(k).trim(); });
+  }
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function add(a, b, s) { return [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+  /* Viewer */
+  var yawUser = 0.5, pitch = 0.34, drag = null;
+  var center = [0.6, -0.45, 0.55], dist = 3.5, yaw = 0;
+  function proj(p) {
+    var x = p[0] - center[0], y = p[1] - center[1], z = p[2] - center[2];
+    var cy = Math.cos(yaw), sy = Math.sin(yaw);
+    var x1 = x * cy - y * sy, y1 = x * sy + y * cy;
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var yv = y1 * cp - z * sp, zv = z * cp + y1 * sp;
+    var d = dist + yv, f = Math.min(H * 2.15, W * 1.5);
+    return [W / 2 + f * x1 / d, H * 0.56 - f * zv / d, d];
+  }
+  function line(a, b) {
+    var p = proj(a), q = proj(b);
+    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+  }
+
+  /* Fixed depth camera */
+  var C = [1.4, -1.05, 0.85];
+  var fwd = norm(sub([0.1, 0, 0.5], C));
+  var right = norm(cross(fwd, [0, 0, 1]));
+  var upc = cross(right, fwd);
+  var corners = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(function (s) {
+    return add(add(add(C, fwd, 0.34), right, 0.19 * s[0]), upc, 0.125 * s[1]);
+  });
+
+  /* Surface samples for each link: position along the link, angle around it, radius */
+  function samples(n, r) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push([(i + 0.5) / n, i * 2.39996323, r]);
+    return a;
+  }
+  var linkSamples = [samples(150, 0.075), samples(180, 0.06), samples(150, 0.05), samples(60, 0.042)];
+
+  var AX = ['#e5484d', '#30a46c', '#3b82f6'];
+  function triad(o, ex, ey, ez, len) {
+    [ex, ey, ez].forEach(function (e, i) { ctx.strokeStyle = AX[i]; line(o, add(o, e, len)); });
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    yaw = yawUser + 0.28 * Math.sin(t * 0.22);
+
+    /* Ground grid */
+    ctx.lineWidth = 1; ctx.strokeStyle = col['--line']; ctx.globalAlpha = 0.9;
+    for (var i = -3; i <= 8; i++) { var g = i * 0.25; line([g, -1.75, 0], [g, 0.75, 0]); }
+    for (var j = -7; j <= 3; j++) { var g2 = j * 0.25; line([-0.75, g2, 0], [2, g2, 0]); }
+
+    /* Arm pose from four joint angles */
+    var th = -0.4 + 0.55 * Math.sin(t * 0.45);
+    var a2 = 0.55 + 0.33 * Math.sin(t * 0.62 + 1);
+    var a3 = 0.95 + 0.5 * Math.sin(t * 0.8 + 2);
+    var a4 = 0.5 + 0.4 * Math.sin(t * 1.1);
+    var hd = [Math.cos(th), Math.sin(th), 0], hinge = [-Math.sin(th), Math.cos(th), 0];
+    function dir(a) { return [Math.sin(a) * hd[0], Math.sin(a) * hd[1], Math.cos(a)]; }
+    var J0 = [0, 0, 0], J1 = [0, 0, 0.35];
+    var J2 = add(J1, dir(a2), 0.45), J3 = add(J2, dir(a2 + a3), 0.4), J4 = add(J3, dir(a2 + a3 + a4), 0.17);
+    var segs = [[J0, J1, [1, 0, 0]], [J1, J2, hinge], [J2, J3, hinge], [J3, J4, hinge]];
+
+    /* The unknown transform between robot base and camera */
+    ctx.globalAlpha = 0.55; ctx.strokeStyle = col['--muted']; ctx.setLineDash([4, 5]);
+    line([0, 0, 0.01], C);
+    ctx.setLineDash([]);
+
+    /* Robot base frame */
+    ctx.globalAlpha = 1; ctx.lineWidth = 2;
+    triad([0, 0, 0.005], [1, 0, 0], [0, 1, 0], [0, 0, 1], 0.24);
+
+    /* Point cloud */
+    var seen = [], hidden = [];
+    for (var s = 0; s < segs.length; s++) {
+      var A = segs[s][0], B = segs[s][1], u = segs[s][2];
+      var ab = sub(B, A), v = cross(norm(ab), u), list = linkSamples[s];
+      for (var k = 0; k < list.length; k++) {
+        var c = Math.cos(list[k][1]), sn = Math.sin(list[k][1]);
+        var n = [c * u[0] + sn * v[0], c * u[1] + sn * v[1], c * u[2] + sn * v[2]];
+        var p = add(add(A, ab, list[k][0]), n, list[k][2]);
+        (dot(n, sub(C, p)) > 0 ? seen : hidden).push(p);
+      }
+    }
+    ctx.fillStyle = col['--muted']; ctx.globalAlpha = 0.3;
+    hidden.forEach(function (p) { var q = proj(p); ctx.beginPath(); ctx.arc(q[0], q[1], 1.25 * dist / q[2], 0, 6.2832); ctx.fill(); });
+    ctx.strokeStyle = col['--accent']; ctx.lineWidth = 1; ctx.globalAlpha = 0.1;
+    for (var r = 0; r < seen.length; r += 24) line(C, seen[r]);
+    ctx.fillStyle = col['--accent']; ctx.globalAlpha = 0.9;
+    seen.forEach(function (p) { var q = proj(p); ctx.beginPath(); ctx.arc(q[0], q[1], 1.9 * dist / q[2], 0, 6.2832); ctx.fill(); });
+
+    /* Camera frustum and frame */
+    ctx.globalAlpha = 0.7; ctx.strokeStyle = col['--text']; ctx.lineWidth = 1.2;
+    for (var m = 0; m < 4; m++) { line(C, corners[m]); line(corners[m], corners[(m + 1) % 4]); }
+    ctx.globalAlpha = 1; ctx.lineWidth = 2;
+    triad(C, right, upc, fwd, 0.16);
+
+    /* Labels */
+    ctx.globalAlpha = 1; ctx.fillStyle = col['--muted'];
+    ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+    var pc = proj(add(C, upc, 0.12)), pb = proj([0, 0, -0.08]), pm = proj(add([0, 0, 0], C, 0.55));
+    ctx.textAlign = 'center';
+    ctx.fillText('depth camera', Math.max(42, Math.min(W - 42, pc[0])), pc[1] - 8);
+    ctx.fillText('robot base', pb[0], pb[1] + 14);
+    ctx.fillText('T = ?', pm[0], pm[1] + 16);
+  }
+
+  /* Drag to rotate */
+  cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    yawUser += (e.clientX - drag[0]) * 0.008;
+    pitch = Math.max(0.08, Math.min(1.15, pitch + (e.clientY - drag[1]) * 0.006));
+    drag = [e.clientX, e.clientY];
+    if (still) draw(tStill);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
+
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tStill = 2.4, visible = true, t0 = null;
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    if (visible) draw((now - t0) / 1000 + tStill);
+    requestAnimationFrame(frame);
+  }
+
+  readColors(); resize();
+  window.addEventListener('resize', function () { resize(); if (still) draw(tStill); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () { readColors(); if (still) draw(tStill); };
+    if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cv);
+  }
+  if (still) draw(tStill); else requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
